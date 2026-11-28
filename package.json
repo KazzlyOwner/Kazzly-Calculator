@@ -1,0 +1,32 @@
+{
+  "name": "kazzly-calculator",
+  "version": "1.0.0",
+  "description": "Calculadora básica y científica",
+  "main": "main.js",
+  "author": "Kazzly",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icons": "node scripts/icons.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "sharp": "^0.33.5"
+  },
+  "build": {
+    "appId": "com.kazzly.calculadora",
+    "productName": "Calculadora",
+    "directories": { "buildResources": "build", "output": "dist" },
+    "files": ["main.js", "www/**/*", "build/icon.png"],
+    "win": { "target": "nsis", "icon": "build/icon.png", "artifactName": "Calculadora-Windows-Setup.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "linux": { "target": "AppImage", "icon": "build/icon.png", "category": "Utility", "artifactName": "Calculadora-Linux.${ext}" }
+  }
+}
